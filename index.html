@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="A responsive static budgeting app for tracking income, expenses, savings, and categories."
+    />
+    <meta name="theme-color" content="#0f8b8d" />
+    <meta name="color-scheme" content="light" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="BudgetBoard" />
+    <title>BudgetBoard</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+    <link rel="icon" href="./assets/icon-192.png" sizes="192x192" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Personal finance</p>
+          <h1>BudgetBoard</h1>
+        </div>
+        <div class="header-badge" aria-label="Local data storage enabled">
+          <span class="status-dot" aria-hidden="true"></span>
+          Saved locally
+        </div>
+      </header>
+
+      <section class="dashboard" aria-labelledby="dashboard-title">
+        <div class="section-heading">
+          <h2 id="dashboard-title">Dashboard</h2>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="stat-grid" id="statGrid"></div>
+
+          <div class="chart-block">
+            <div class="pie-chart is-empty" id="expenseChart" role="img" aria-label="No expense data for chart">
+              <div class="pie-center">
+                <span>Expenses</span>
+                <strong id="chartTotal">$0.00</strong>
+              </div>
+            </div>
+            <div class="legend-list" id="chartLegend"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="workspace-grid">
+        <section class="panel transaction-form-panel" aria-labelledby="form-title">
+          <div class="section-heading">
+            <h2 id="form-title">Add Transaction</h2>
+          </div>
+
+          <form class="transaction-form" id="transactionForm">
+            <div class="segmented-control" aria-label="Transaction type" id="typeControls"></div>
+
+            <label class="field" for="description">
+              <span>Description</span>
+              <input id="description" name="description" placeholder="Groceries, paycheck, emergency fund" />
+            </label>
+
+            <div class="form-grid">
+              <label class="field" for="amount">
+                <span>Amount</span>
+                <input id="amount" name="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" />
+              </label>
+
+              <label class="field" for="date">
+                <span>Date</span>
+                <input id="date" name="date" type="date" />
+              </label>
+            </div>
+
+            <label class="field" for="category">
+              <span>Category</span>
+              <select id="category" name="category"></select>
+            </label>
+
+            <label class="field hidden" for="otherDescription" id="otherDescriptionField">
+              <span>Other description</span>
+              <input id="otherDescription" name="otherDescription" placeholder="Describe the category" />
+            </label>
+
+            <p class="form-error hidden" id="formError" role="alert"></p>
+
+            <div class="button-row">
+              <button class="primary-button" type="submit" id="submitButton">Add</button>
+              <button class="ghost-button hidden" type="button" id="cancelEditButton">Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="transactions-column">
+          <div class="filter-bar">
+            <div class="segmented-control compact" aria-label="Filter by type" id="filterTypeControls"></div>
+
+            <label class="filter-field" for="filterCategory">
+              <span>Category</span>
+              <select id="filterCategory"></select>
+            </label>
+
+            <label class="filter-field search-field" for="filterSearch">
+              <span>Search</span>
+              <input id="filterSearch" type="search" placeholder="Description or detail" />
+            </label>
+          </div>
+
+          <section class="panel transaction-list-panel" aria-labelledby="transactions-title">
+            <div class="section-heading transaction-heading">
+              <h2 id="transactions-title">Transactions</h2>
+              <span class="count-pill" id="transactionCount">0 shown</span>
+            </div>
+            <div class="transaction-list" id="transactionList"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
